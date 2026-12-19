@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -13,13 +16,22 @@
   },
   "dependencies": {
     "@nuxtjs/color-mode": "4.0.1",
-    "nuxt": "4.6.0",
-    "vue": "3.5.43"
+    "nuxt": "4.7.1",
+    "vue": "3.5.48"
   },
   "devDependencies": {
+    "@mapbox/node-pre-gyp": "https://codeload.github.com/mapbox/node-pre-gyp/tar.gz/75b1a736847ca65c7d59d6ae16543a835eb20227",
     "@tailwindcss/vite": "4.3.3",
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3",
     "vue-tsc": "3.3.12"
+  },
+  "overrides": {
+    "@vercel/nft": {
+      "@mapbox/node-pre-gyp": "$@mapbox/node-pre-gyp"
+    },
+    "readdir-glob": {
+      "minimatch": "11.0.19"
+    }
   }
 }
